@@ -23,7 +23,7 @@ If you use, platformio ide, press
 
     cp rak811.json ~/.platformio/platforms/ststm32/boards/rak811.json
 
-If you do not have this directory, .platformio/platforms/ststm32 try, 
+If you do not have this directory: ".platformio/platforms/ststm32": 
     
     pio platform install ststm32
 
@@ -72,38 +72,41 @@ Finally if the board is powered, it will boot with following the instructions on
 You can use the platformio, it comes with stlinkv2
 Just move the BOOT strap from normal boot position to flash position
 
-    `pio run --target upload --upload-port /dev/ttyUSB0`
+`pio run --target upload --upload-port /dev/ttyUSB0`
 
 
 Or if you want in stm32flash_src there is code to flash the device.
 
 **macOS:**
 
-    `./stm32flash_src/stm32flash -w .pioenvs/rak811/firmware.bin  /dev/ttyUSB0`
+`./stm32flash_src/stm32flash -w .pioenvs/rak811/firmware.bin  /dev/ttyUSB0`
 
-    To reset and start after download, try
 
-    `./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0`
+To reset and start after download, try
+
+
+`./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0`
 
 **Linux:**
 
-    `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+`stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
 
 It is possible that the board can't be written. In this case, you have to disable write protection:
 
-    `stm32flash /dev/ttyUSB0 -k`
+`stm32flash /dev/ttyUSB0 -k`
 
 and then:
 
-    `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+`stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
 
 
 As seen in [stm32flash wiki](https://sourceforge.net/p/stm32flash/wiki/Home/)
+
 If some steps fail, unplug the board from the usb and plug again.
 
 **Windows**
 
-    `stm32flash_src/stm32flash.exe -E -w .pioenvs/rak811/firmware.bin COM15`
+`stm32flash_src/stm32flash.exe -E -w .pioenvs/rak811/firmware.bin COM15`
 
 
 ## Start
