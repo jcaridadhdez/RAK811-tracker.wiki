@@ -1,13 +1,12 @@
 Welcome to the RAK811-tracker wiki!
 
-# Usage:
-
-## Application information
+# Application information
 
 This application sends through ports 2, 3 and 4 the information from the sensors on the board. On port 2 it sends the GPS information, on port 3 it sends the battery information and on port 4 the acceleration data. This data is sent every 20 seconds, so a GPS cycle is performed every minute. This can be varied in the code by varying the value of APP_TX_DUTYCYCLE.
 
 Because of this way of sending data, once you have copied the contents of the decoder.js file into your decoder functions, you must also filter port 2 in the ttnmapper integration.
 
+# PLATFORMIO Configuration
 ## Add new board definition
 
 The earlier versions of the board only had 16K ram so stm32l15xx6.ld is default as linker script.
@@ -19,7 +18,7 @@ If you use, platformio ide, press
     1) Home button
     2) Platforms/ST STM32 reveal button
 
-![instruction](instruction.png)
+![Instruction](https://github.com/jcaridadhdez/RAK811-tracker/blob/master/pics/instruction.png)
 
 
     cp rak811.json ~/.platformio/platforms/ststm32/boards/rak811.json
@@ -35,10 +34,22 @@ This example is preconfigured to use it in EU868 region. If you want **to use it
 Then in Comissioning.h file please enter your own DEVEUI, APPEUI, APPKEY to reach your application.
 
 
-
 ## Compile    
 
     pio run
+
+# OS Configuration
+
+If you are using Windows or macOS it is not needed to do anything before flashing the firmware compiled.
+
+In linux OS, it is needed to instal stm32flash before try flashing the board. This can be done by typing this in your terminal:
+
+  Debian and derivates:
+   `apt install stm32flash`
+  ArchLinux and derivates:
+   `yaourt -S stm32flash`
+
+  Others: you can download the tar file stm32flash from [sourceforge](https://sourceforge.net/projects/stm32flash/files/) and compile it.
 
 ## Booting on flash-mode or normal-mode
 To be able to flash your new firmware, your board must boot in flash-mode. This can be made by changing the jumper included to this position
@@ -53,30 +64,43 @@ Once flashed your device, the jumper must change back again to the original posi
 
 Finally if the board is powered, it will boot with following the instructions on the new firmware.
 
-## To flash firmware with  stm32flash
+# To flash firmware
 
 You can use the platformio, it comes with stlinkv2
-Just move the BOOT strap one step, then
+Just move the BOOT strap from normal boot position to flash position
 
     pio run --target upload --upload-port /dev/ttyUSB0
 
 
-Or if you want in stm32flash_src there is code to flash the device. Build with make
+Or if you want in stm32flash_src there is code to flash the device.
 
-    ./stm32flash_src/stm32flash -w .pioenvs/rak811/firmware.bin  /dev/ttyUSB0
-To reset and start after download, try
+**macOS:**
 
-    ./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0
+    `./stm32flash_src/stm32flash -w .pioenvs/rak811/firmware.bin  /dev/ttyUSB0`
 
-In linux, you can use this command to flash and capture output.
-    ./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0 && pio device monitor --port  /dev/ttyUSB0 --baud 115200
-    ./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0 && screen /dev/ttyUSB0 115200
+    To reset and start after download, try
 
-In windows, try something like this
-    pio run --target upload --upload-port COM15
-    stm32flash_src/stm32flash.exe -E -w .pioenvs/rak811/firmware.bin COM15    
+    `./stm32flash_src/stm32flash  -w .pioenvs/rak811/firmware.bin -v -g  0x0  /dev/ttyUSB0`
+
+**Linux:**
+
+    `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+
+    It is possible that the board can't be written. In this case, you have to disable write protection:
+    `stm32flash /dev/ttyUSB0 -k`
+    and then
+    `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+
+    As seen in [stm32flash wiki](https://sourceforge.net/p/stm32flash/wiki/Home/)
+    If some steps fail, unplug the board from the usb and plug again.
+
+**Windows**
+
+    `stm32flash_src/stm32flash.exe -E -w .pioenvs/rak811/firmware.bin COM15`
+
 
 ## Start
+Unplug the board from the usb, change the jumper to the normal-boot position.
 Now it starts and outputs debug information on UART,
 
     Move Detected INT1 src:0x48
