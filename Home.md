@@ -45,8 +45,11 @@ If you are using Windows or macOS it is not needed to do anything before flashin
 In linux OS, it is needed to instal stm32flash before try flashing the board. This can be done by typing this in your terminal:
 
   Debian and derivates:
+
    `apt install stm32flash`
+
   ArchLinux and derivates:
+
    `yaourt -S stm32flash`
 
   Others: you can download the tar file stm32flash from [sourceforge](https://sourceforge.net/projects/stm32flash/files/) and compile it.
@@ -69,7 +72,7 @@ Finally if the board is powered, it will boot with following the instructions on
 You can use the platformio, it comes with stlinkv2
 Just move the BOOT strap from normal boot position to flash position
 
-    pio run --target upload --upload-port /dev/ttyUSB0
+    `pio run --target upload --upload-port /dev/ttyUSB0`
 
 
 Or if you want in stm32flash_src there is code to flash the device.
@@ -86,13 +89,17 @@ Or if you want in stm32flash_src there is code to flash the device.
 
     `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
 
-    It is possible that the board can't be written. In this case, you have to disable write protection:
+It is possible that the board can't be written. In this case, you have to disable write protection:
+
     `stm32flash /dev/ttyUSB0 -k`
-    and then
+
+and then:
+
     `stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
 
-    As seen in [stm32flash wiki](https://sourceforge.net/p/stm32flash/wiki/Home/)
-    If some steps fail, unplug the board from the usb and plug again.
+
+As seen in [stm32flash wiki](https://sourceforge.net/p/stm32flash/wiki/Home/)
+If some steps fail, unplug the board from the usb and plug again.
 
 **Windows**
 
