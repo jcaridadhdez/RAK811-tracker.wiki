@@ -89,7 +89,7 @@ To reset and start after download, try
 
 **Linux:**
 
-`stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+`stm32flash /dev/ttyUSB0  -e 254 -w .pioenvs/rak811/firmware.bin`
 
 It is possible that the board can't be written. In this case, you have to disable write protection:
 
@@ -97,7 +97,7 @@ It is possible that the board can't be written. In this case, you have to disabl
 
 and then:
 
-`stm32flash /dev/ttyUSB0  -e 0 -w .pioenvs/rak811/firmware.bin`
+`stm32flash /dev/ttyUSB0  -e 254 -w .pioenvs/rak811/firmware.bin`
 
 
 As seen in [stm32flash wiki](https://sourceforge.net/p/stm32flash/wiki/Home/)
